@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" type="image/svg+xml" href="/icon.svg" />
+    <title>Charan Teja | Software Engineer | Java, Spring Boot &amp; Generative AI</title>
+    <meta
+      name="description"
+      content="Software Engineer based in Hyderabad with experience in Java, Spring Boot, REST APIs, RabbitMQ, React, Python, and Generative AI. Explore my professional experience and engineering projects."
+    />
+    <meta
+      name="keywords"
+      content="Charan Teja, Sampangi Charan Teja, Software Engineer, Java Backend Developer, Spring Boot, Full Stack Developer, Generative AI Engineer, RAG, RabbitMQ, Hyderabad"
+    />
+    <meta name="author" content="Sampangi Charan Teja" />
+    <meta name="theme-color" content="#080B12" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#F8FAFC" media="(prefers-color-scheme: light)" />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_IN" />
+    <meta property="og:site_name" content="Charan Teja — Software Engineer" />
+    <meta
+      property="og:title"
+      content="Charan Teja | Software Engineer | Java, Spring Boot &amp; Generative AI"
+    />
+    <meta
+      property="og:description"
+      content="Software Engineer based in Hyderabad with experience in Java, Spring Boot, REST APIs, RabbitMQ, React, Python, and Generative AI."
+    />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta
+      name="twitter:title"
+      content="Charan Teja | Software Engineer | Java, Spring Boot &amp; Generative AI"
+    />
+    <meta
+      name="twitter:description"
+      content="Backend engineering, event-driven systems, full-stack development, and applied Generative AI."
+    />
+
+    <!-- Google Fonts: Inter, Space Grotesk, JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Apply stored theme before first paint to avoid flicker -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var root = document.documentElement;
+          if (saved === "light") {
+            root.classList.remove("dark");
+          } else {
+            root.classList.add("dark");
+          }
+        } catch (e) {
+          document.documentElement.classList.add("dark");
+        }
+      })();
+    </script>
+
+    <!-- Person structured data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Sampangi Charan Teja",
+        "alternateName": "Charan Teja",
+        "jobTitle": "Software Engineer",
+        "email": "mailto:charantejasampangi@gmail.com",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Hyderabad",
+          "addressRegion": "Telangana",
+          "addressCountry": "IN"
+        },
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "VNR Vignana Jyothi Institute of Engineering and Technology"
+        },
+        "sameAs": [
+          "https://github.com/CharanTej11",
+          "https://linkedin.com/in/charan-teja-7035b8235"
+        ],
+        "knowsAbout": [
+          "Java",
+          "Spring Boot",
+          "REST APIs",
+          "RabbitMQ",
+          "PostgreSQL",
+          "SQL Server",
+          "React",
+          "Python",
+          "Generative AI",
+          "Retrieval-Augmented Generation"
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
