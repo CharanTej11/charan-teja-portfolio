@@ -235,7 +235,7 @@ export function ArchitectureDiagram() {
     NODES.find((n) => n.id === selectedId) ?? NODES[2];
 
   return (
-    <div className="relative rounded-2xl border border-[var(--border-strong)] bg-[var(--card)]/90 p-4 sm:p-5 shadow-xl shadow-black/5 dark:shadow-black/40 backdrop-blur-sm">
+    <div className="relative border-[1.5px] border-[var(--border-strong)] bg-[var(--card)] p-4 sm:p-5">
       {/* Top chrome bar */}
       <div className="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-[var(--border)]">
         <div className="flex items-center gap-2">

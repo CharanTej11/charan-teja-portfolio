@@ -78,36 +78,30 @@ export function Navbar() {
 
   return (
     <>
-      <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-5">
+      <header className="sticky top-0 z-40 w-full border-b-[1.5px] border-[var(--border-strong)] bg-[var(--nav-bg)] backdrop-blur-md">
         <div
           className={cn(
-            "relative mx-auto flex h-14 max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-200 backdrop-blur-xl",
-            scrolled
-              ? "border-[var(--border-strong)] bg-[var(--nav-bg)] shadow-lg shadow-black/5 dark:shadow-black/50"
-              : "border-[var(--border)] bg-[var(--nav-bg)]"
+            "relative mx-auto flex h-16 max-w-[1260px] items-center justify-between px-5 sm:px-8 transition-all duration-200",
+            scrolled && "bg-[var(--nav-bg)]"
           )}
         >
           {/* Scroll progress indicator */}
           <motion.div
             style={{ scaleX, transformOrigin: "0% 50%" }}
             aria-hidden="true"
-            className="pointer-events-none absolute right-6 bottom-0 left-6 h-[1.5px] rounded-full bg-[var(--accent-primary)] opacity-85"
+            className="pointer-events-none absolute right-0 -bottom-[1.5px] left-0 h-[3px] bg-[var(--accent-primary)]"
           />
 
-          {/* Left: CT monogram + Charan.dev */}
+          {/* Left: Brutalist CT stamp + Charan.dev */}
           <Link
             to={isHome ? "/#home" : "/"}
-            className="group flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-none"
+            className="group flex items-center gap-3 pr-2 focus-visible:outline-none"
             aria-label={`${profile.displayName} home`}
           >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[var(--text-primary)] font-heading text-xs font-bold tracking-tight text-[var(--bg)] group-hover:opacity-90 transition-opacity">
+            <span className="relative flex h-9 w-9 items-center justify-center border-[1.5px] border-[var(--border-strong)] bg-[var(--text-primary)] font-heading text-sm font-black tracking-tight text-[var(--bg)] group-hover:bg-[var(--accent-primary)] group-hover:text-white transition-colors">
               {profile.initials}
-              <span
-                className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[var(--accent-success)] ring-2 ring-[var(--bg)]"
-                aria-hidden="true"
-              />
             </span>
-            <span className="font-heading text-sm font-semibold tracking-tight text-[var(--text-primary)] hidden sm:inline">
+            <span className="font-mono text-xs uppercase tracking-[0.14em] font-semibold text-[var(--text-primary)] hidden sm:inline">
               {profile.brandMark}
             </span>
           </Link>
@@ -125,23 +119,12 @@ export function Navbar() {
                   key={item.id}
                   href={targetHref}
                   className={cn(
-                    "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors whitespace-nowrap",
+                    "relative px-3 py-1.5 font-mono text-[11px] uppercase tracking-[0.08em] font-medium transition-colors whitespace-nowrap",
                     isActive
-                      ? "text-[var(--text-primary)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "bg-[var(--text-primary)] text-[var(--bg)]"
+                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:underline underline-offset-4"
                   )}
                 >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="nav-active-pill"
-                      transition={{
-                        type: "spring",
-                        stiffness: 380,
-                        damping: 32,
-                      }}
-                      className="absolute inset-0 -z-10 rounded-lg bg-[var(--surface-subtle)] border border-[var(--border)]"
-                    />
-                  ) : null}
                   {item.label}
                 </a>
               );

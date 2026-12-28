@@ -1,5 +1,4 @@
 import * as React from "react";
-import { motion } from "framer-motion";
 import { publishedProjects } from "@/data/projects";
 import type { ProjectCategory } from "@/types";
 import { SectionHeading } from "@/components/ui/SectionHeading";
@@ -39,7 +38,7 @@ export function Projects() {
           <div
             role="tablist"
             aria-label="Filter projects by category"
-            className="flex flex-wrap gap-1.5 rounded-xl border border-[var(--border)] bg-[var(--bg-secondary)] p-1 self-start"
+            className="flex flex-wrap gap-0 border-[1.5px] border-[var(--border-strong)] bg-[var(--card)] self-start"
           >
             {CATEGORIES.map((category) => {
               const isActive = selected === category;
@@ -51,19 +50,12 @@ export function Projects() {
                   aria-selected={isActive}
                   onClick={() => setSelected(category)}
                   className={cn(
-                    "relative rounded-lg px-3 py-1.5 text-xs font-medium transition-colors cursor-pointer whitespace-nowrap",
+                    "relative px-3.5 py-2 font-mono text-[11px] uppercase tracking-wider font-medium transition-colors cursor-pointer whitespace-nowrap border-r last:border-r-0 border-[var(--border-muted)]",
                     isActive
-                      ? "text-[var(--text-primary)]"
-                      : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                      ? "bg-[var(--text-primary)] text-[var(--bg)]"
+                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-subtle)] hover:text-[var(--text-primary)]"
                   )}
                 >
-                  {isActive ? (
-                    <motion.span
-                      layoutId="projects-filter-pill"
-                      transition={{ type: "spring", stiffness: 400, damping: 32 }}
-                      className="absolute inset-0 -z-0 rounded-lg bg-[var(--card)] border border-[var(--border-strong)] shadow-sm"
-                    />
-                  ) : null}
                   <span className="relative z-10">{category}</span>
                 </button>
               );

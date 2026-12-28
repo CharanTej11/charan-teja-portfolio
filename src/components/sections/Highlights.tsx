@@ -52,26 +52,26 @@ export function Highlights() {
   return (
     <section
       aria-label="Professional Highlights"
-      className="border-y border-[var(--border)] bg-[var(--bg-secondary)]/50"
+      className="border-y-[1.5px] border-[var(--border-strong)] bg-[var(--text-primary)] text-[var(--bg)]"
     >
       <div className="portfolio-container">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-current/15">
           {highlights.map((stat, idx) => (
             <div
               key={stat.id}
-              className="py-7 sm:py-8 px-4 first:pl-0 last:pr-0 flex flex-col justify-between"
+              className="py-8 px-4 first:pl-0 last:pr-0 flex flex-col justify-between"
             >
-              <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] mb-2">
-                {String(idx + 1).padStart(2, "0")}
+              <span className="font-mono text-[10px] tracking-[0.16em] opacity-65 mb-2">
+                [{String(idx + 1).padStart(2, "0")}]
               </span>
               <div>
-                <p className="font-heading text-2xl sm:text-[2rem] leading-none font-bold tracking-tight text-[var(--text-primary)]">
+                <p className="font-heading text-3xl sm:text-[2.35rem] leading-none font-black tracking-tight">
                   <AnimatedValue stat={stat} />
                 </p>
-                <p className="mt-2 text-xs font-semibold text-[var(--text-primary)]">
+                <p className="mt-2.5 font-mono text-[11px] uppercase tracking-wider font-semibold">
                   {stat.label}
                 </p>
-                <p className="mt-1 text-[11px] leading-snug text-[var(--text-muted)]">
+                <p className="mt-1 text-xs leading-snug opacity-75">
                   {stat.detail}
                 </p>
               </div>

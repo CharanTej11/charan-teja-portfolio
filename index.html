@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" class="dark">
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -15,8 +15,8 @@
     />
     <meta name="author" content="Sampangi Charan Teja" />
     <link rel="canonical" href="https://charan-teja-sampangi-portfolio.vercel.app/" />
-    <meta name="theme-color" content="#0A0A0B" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#FAFAFA" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#09090B" media="(prefers-color-scheme: dark)" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
@@ -43,27 +43,26 @@
       content="Backend engineering, event-driven systems, full-stack development, and applied Generative AI."
     />
 
-    <!-- Google Fonts: Space Grotesk, IBM Plex Sans, JetBrains Mono (ui-ux-pro-max Developer/Swiss pairing) -->
+    <!-- Google Fonts from ui-ux-pro-max MASTER.md: Playfair Display, Source Serif 4, JetBrains Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,900;1,400;1,700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,500;0,8..60,600;1,8..60,400&display=swap"
       rel="stylesheet"
     />
 
-    <!-- Apply stored theme before first paint to avoid flicker -->
+    <!-- Apply saved theme before first paint (defaults to Editorial Paper Light per MASTER.md) -->
     <script>
       (function () {
         try {
-          var saved = localStorage.getItem("theme");
-          var root = document.documentElement;
-          if (saved === "light") {
-            root.classList.remove("dark");
+          var saved = localStorage.getItem("theme_v2");
+          if (saved === "dark") {
+            document.documentElement.classList.add("dark");
           } else {
-            root.classList.add("dark");
+            document.documentElement.classList.remove("dark");
           }
         } catch (e) {
-          document.documentElement.classList.add("dark");
+          document.documentElement.classList.remove("dark");
         }
       })();
     </script>

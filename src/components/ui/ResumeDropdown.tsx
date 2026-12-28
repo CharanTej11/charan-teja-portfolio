@@ -53,10 +53,10 @@ export function ResumeDropdown({
         aria-expanded={open}
         aria-haspopup="menu"
         className={cn(
-          "inline-flex items-center justify-center gap-1.5 font-medium transition-all duration-150 cursor-pointer whitespace-nowrap",
+          "inline-flex items-center justify-center gap-1.5 font-mono uppercase tracking-wider font-semibold transition-all duration-150 cursor-pointer whitespace-nowrap",
           variant === "nav"
-            ? "h-9 px-3.5 text-xs rounded-full btn-swiss-primary"
-            : "h-11 px-5 text-sm rounded-xl border border-[var(--border-strong)] bg-[var(--card)] text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]"
+            ? "h-9 px-3.5 text-[11px] btn-swiss-primary"
+            : "h-12 px-5 text-xs border-[1.5px] border-[var(--border-strong)] bg-[var(--card)] text-[var(--text-primary)] hover:bg-[var(--text-primary)] hover:text-[var(--bg)]"
         )}
       >
         <FileText className={variant === "nav" ? "h-3.5 w-3.5" : "h-4 w-4"} aria-hidden="true" />
@@ -79,9 +79,10 @@ export function ResumeDropdown({
             exit={{ opacity: 0, y: 4, scale: 0.98 }}
             transition={{ duration: 0.15, ease: "easeOut" }}
             className={cn(
-              "absolute top-full mt-2 z-50 w-72 rounded-xl border border-[var(--border-strong)] bg-[var(--card)] p-2 shadow-xl shadow-black/15 dark:shadow-black/50",
+              "absolute top-full mt-2 z-50 w-72 border-[1.5px] border-[var(--border-strong)] bg-[var(--card)] p-2.5",
               align === "right" ? "right-0" : "left-0"
             )}
+            style={{ boxShadow: "var(--hard-shadow)" }}
           >
             <p className="px-2.5 pt-1 pb-2 font-mono text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
               Resume PDF

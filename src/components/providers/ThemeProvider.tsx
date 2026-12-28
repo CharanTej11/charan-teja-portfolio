@@ -3,6 +3,8 @@ import { MotionConfig } from "framer-motion";
 
 export type Theme = "dark" | "light";
 
+const STORAGE_KEY = "theme_v2";
+
 interface ThemeContextValue {
   theme: Theme;
   resolvedTheme: Theme;
@@ -11,19 +13,19 @@ interface ThemeContextValue {
 }
 
 const ThemeContext = React.createContext<ThemeContextValue>({
-  theme: "dark",
-  resolvedTheme: "dark",
+  theme: "light",
+  resolvedTheme: "light",
   setTheme: () => {},
   toggleTheme: () => {},
 });
 
 function getInitialTheme(): Theme {
-  if (typeof window === "undefined") return "dark";
+  if (typeof window === "undefined") return "light";
   try {
-    const saved = window.localStorage.getItem("theme");
-    return saved === "light" ? "light" : "dark";
+    const saved = window.localStorage.getItem(STORAGE_KEY);
+    return saved === "dark" ? "dark" : "light";
   } catch {
-    return "dark";
+    return "light";
   }
 }
 
@@ -39,7 +41,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
       root.classList.remove("dark");
     }
     try {
-      window.localStorage.setItem("theme", next);
+      window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Ignore storage errors
     }

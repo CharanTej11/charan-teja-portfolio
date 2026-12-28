@@ -9,10 +9,10 @@ export function Footer() {
   };
 
   return (
-    <footer className="border-t border-[var(--border)] bg-[var(--bg-secondary)]/60">
+    <footer className="border-t-[1.5px] border-[var(--border-strong)] bg-[var(--bg-secondary)]">
       <div className="portfolio-container py-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--text-primary)] font-heading text-xs font-bold text-[var(--bg)]">
+          <span className="flex h-9 w-9 items-center justify-center border-[1.5px] border-[var(--border-strong)] bg-[var(--text-primary)] font-heading text-xs font-black text-[var(--bg)]">
             {profile.initials}
           </span>
           <div>
