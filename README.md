@@ -1,5 +1,7 @@
 # Charan Teja — Software Engineer Portfolio (React + Vite)
 
+**Live Site:** https://charan-teja-sampangi-portfolio.vercel.app
+
 A modern, production-ready personal portfolio built with **React 19**, **Vite**, **TypeScript**, **React Router DOM**, **Tailwind CSS v4**, **Framer Motion**, and **React Hook Form + Zod**.
 
 ## Key Features
