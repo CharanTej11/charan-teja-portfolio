@@ -55,7 +55,7 @@ export function ResumeDropdown({
         className={cn(
           "inline-flex items-center justify-center gap-1.5 font-medium transition-all duration-150 cursor-pointer whitespace-nowrap",
           variant === "nav"
-            ? "h-9 px-3 text-xs rounded-lg bg-[var(--accent-primary)] text-white dark:text-[#080B12] hover:brightness-110"
+            ? "h-9 px-3.5 text-xs rounded-full btn-swiss-primary"
             : "h-11 px-5 text-sm rounded-xl border border-[var(--border-strong)] bg-[var(--card)] text-[var(--text-primary)] hover:bg-[var(--surface-subtle)]"
         )}
       >
@@ -120,7 +120,7 @@ export function ResumeDropdown({
                       download={resume.filename}
                       role="menuitem"
                       onClick={() => setOpen(false)}
-                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-md bg-[var(--accent-primary)] px-2.5 py-1.5 text-[11px] font-medium text-white dark:text-[#080B12] hover:brightness-110 transition-all"
+                      className="inline-flex flex-1 items-center justify-center gap-1 rounded-md btn-swiss-primary px-2.5 py-1.5 text-[11px] font-medium transition-all"
                     >
                       <Download className="h-3 w-3" aria-hidden="true" />
                       Download

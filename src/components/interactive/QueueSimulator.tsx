@@ -103,7 +103,7 @@ export function QueueSimulator() {
         <button
           type="button"
           onClick={publishMessage}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3 py-2 text-xs font-semibold text-white dark:text-[#080B12] hover:brightness-110 cursor-pointer"
+          className="btn-swiss-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-xs font-semibold cursor-pointer"
         >
           <Plus className="h-3.5 w-3.5" aria-hidden="true" />
           Publish Message

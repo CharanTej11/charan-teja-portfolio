@@ -13,7 +13,7 @@ export function Skills() {
         <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between mb-10 md:mb-12">
           <Reveal>
             <SectionHeading
-              eyebrow="04 · Technical Skills"
+              eyebrow="04 / Technical Skills"
               title="Core Stack & Fundamentals"
               description="Grouped by engineering domain and experience context rather than arbitrary percentage bars."
               className="mb-0"

@@ -28,7 +28,7 @@ export function Projects() {
         <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between mb-10 md:mb-12">
           <Reveal>
             <SectionHeading
-              eyebrow="03 · Featured Projects"
+              eyebrow="03 / Featured Projects"
               title="Selected Engineering Work"
               description="Deep-dive case studies covering event-driven backend reliability and Retrieval-Augmented Generation."
               className="mb-0"

@@ -12,7 +12,7 @@ export function Achievements() {
       <div className="portfolio-container">
         <Reveal>
           <SectionHeading
-            eyebrow="08 · Achievements"
+            eyebrow="08 / Achievements"
             title="Competitive Programming & Recognition"
           />
         </Reveal>
@@ -22,7 +22,7 @@ export function Achievements() {
             <Reveal key={item.id} delay={idx * 0.06}>
               <article className="surface-card surface-card-hover rounded-2xl p-6 sm:p-7 h-full flex flex-col justify-between">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--accent-secondary)]/30 bg-[var(--accent-secondary)]/10 text-[var(--accent-secondary)]">
+                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] text-[var(--accent-primary)]">
                     {item.icon === "trophy" ? (
                       <Trophy className="h-5 w-5" aria-hidden="true" />
                     ) : (

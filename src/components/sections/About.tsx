@@ -35,70 +35,91 @@ function PillarIcon({
   }
 }
 
-const ACCENT_MAP: Record<AboutPillar["accent"], string> = {
-  sky: "text-[var(--accent-primary)] bg-[var(--accent-primary)]/10 border-[var(--accent-primary)]/25",
-  indigo:
-    "text-[var(--accent-secondary)] bg-[var(--accent-secondary)]/10 border-[var(--accent-secondary)]/25",
-  emerald:
-    "text-[var(--accent-success)] bg-[var(--accent-success)]/10 border-[var(--accent-success)]/25",
-};
-
 export function About() {
   return (
-    <section id="about" className="py-20 sm:py-24">
+    <section id="about" className="py-20 sm:py-28">
       <div className="portfolio-container">
         <Reveal>
           <SectionHeading
-            eyebrow="01 · About Me"
+            eyebrow="01 / About Me"
             title={profile.aboutSubheading}
           />
         </Reveal>
 
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
-          {/* Narrative + monogram identity card */}
-          <Reveal className="lg:col-span-5 space-y-5">
-            <div className="surface-card rounded-2xl p-6">
-              <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[var(--border)]">
-                <div className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-[var(--border-strong)] bg-[var(--bg-secondary)] font-heading text-xl font-bold text-[var(--text-primary)]">
-                  {profile.initials}
-                  <span
-                    className="absolute -bottom-0.5 -right-0.5 h-3.5 w-3.5 rounded-full bg-[var(--accent-success)] ring-2 ring-[var(--card)]"
-                    aria-hidden="true"
-                  />
+        {/* True Asymmetric Bento Box Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4">
+          {/* Identity & Narrative Feature Tile */}
+          <Reveal className="md:col-span-2 lg:col-span-5 lg:row-span-2">
+            <div className="surface-card rounded-2xl p-6 sm:p-7 h-full flex flex-col justify-between">
+              <div>
+                <div className="flex items-center gap-4 pb-5 mb-5 border-b border-[var(--border)]">
+                  <div className="relative flex h-13 w-13 shrink-0 items-center justify-center rounded-xl bg-[var(--text-primary)] font-heading text-lg font-bold text-[var(--bg)]">
+                    {profile.initials}
+                    <span
+                      className="absolute -bottom-0.5 -right-0.5 h-3 w-3 rounded-full bg-[var(--accent-success)] ring-2 ring-[var(--card)]"
+                      aria-hidden="true"
+                    />
+                  </div>
+                  <div className="min-w-0">
+                    <p className="font-heading text-base font-semibold text-[var(--text-primary)]">
+                      {profile.fullName}
+                    </p>
+                    <p className="font-mono text-[11px] text-[var(--text-muted)]">
+                      {profile.title} · {profile.locationShort}
+                    </p>
+                  </div>
                 </div>
-                <div>
-                  <p className="font-heading text-base font-semibold text-[var(--text-primary)]">
-                    {profile.fullName}
-                  </p>
-                  <p className="font-mono text-xs text-[var(--text-secondary)]">
-                    {profile.title} · {profile.locationShort}
-                  </p>
-                  <p className="mt-1 font-mono text-[11px] text-[var(--accent-success)]">
-                    {profile.employmentStatus}
-                  </p>
+
+                <div className="space-y-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
+                  {profile.aboutParagraphs.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                  ))}
                 </div>
               </div>
 
-              <div className="space-y-3.5 text-sm leading-relaxed text-[var(--text-secondary)]">
-                {profile.aboutParagraphs.map((paragraph) => (
-                  <p key={paragraph}>{paragraph}</p>
-                ))}
+              <div className="mt-6 pt-4 border-t border-[var(--border)] flex flex-wrap items-center justify-between gap-2 font-mono text-[11px]">
+                <span className="inline-flex items-center gap-1.5 text-[var(--accent-success)]">
+                  <span
+                    className="h-1.5 w-1.5 rounded-full bg-[var(--accent-success)]"
+                    aria-hidden="true"
+                  />
+                  {profile.employmentStatus}
+                </span>
               </div>
             </div>
           </Reveal>
 
-          {/* Bento grid of 6 engineering pillars */}
-          <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {profile.aboutPillars.map((pillar, idx) => (
-              <Reveal key={pillar.title} delay={idx * 0.04}>
-                <div className="surface-card surface-card-hover rounded-2xl p-5 h-full flex flex-col justify-between group">
-                  <div
-                    className={cn(
-                      "inline-flex h-10 w-10 items-center justify-center rounded-xl border mb-4",
-                      ACCENT_MAP[pillar.accent]
-                    )}
-                  >
-                    <PillarIcon icon={pillar.icon} className="h-5 w-5" />
+          {/* Asymmetric Right Bento Pillars (varying spans: 4 / 3 / 3 / 4 / 4 / 3) */}
+          {profile.aboutPillars.map((pillar, idx) => {
+            const isWide = idx === 0 || idx === 3 || idx === 5;
+            const spanClass =
+              idx === 0
+                ? "lg:col-span-4"
+                : idx === 1
+                  ? "lg:col-span-3"
+                  : idx === 2
+                    ? "lg:col-span-3"
+                    : idx === 3
+                      ? "lg:col-span-4"
+                      : idx === 4
+                        ? "lg:col-span-3"
+                        : "lg:col-span-4";
+
+            return (
+              <Reveal key={pillar.title} delay={idx * 0.04} className={spanClass}>
+                <div
+                  className={cn(
+                    "surface-card surface-card-hover rounded-2xl p-5 sm:p-6 h-full flex flex-col justify-between group",
+                    isWide && "bg-[var(--bg-secondary)]/55"
+                  )}
+                >
+                  <div className="flex items-start justify-between gap-3 mb-6">
+                    <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[var(--border-strong)] bg-[var(--card)] text-[var(--accent-primary)] transition-colors group-hover:border-[var(--accent-primary)]/50">
+                      <PillarIcon icon={pillar.icon} className="h-5 w-5" />
+                    </span>
+                    <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
                   </div>
                   <div>
                     <h3 className="font-heading text-base font-semibold text-[var(--text-primary)]">
@@ -110,8 +131,8 @@ export function About() {
                   </div>
                 </div>
               </Reveal>
-            ))}
-          </div>
+            );
+          })}
         </div>
       </div>
     </section>

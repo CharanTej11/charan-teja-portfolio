@@ -16,14 +16,13 @@ function AnimatedValue({ stat }: { stat: HighlightStat }) {
     }
 
     const target = stat.numericTarget;
-    const duration = 900;
+    const duration = 850;
     const start = performance.now();
     let frameId = 0;
 
     const tick = (now: number) => {
       const elapsed = now - start;
       const progress = Math.min(1, elapsed / duration);
-      // easeOutCubic
       const eased = 1 - Math.pow(1 - progress, 3);
       const current = Math.round(eased * target);
       const formatted =
@@ -53,21 +52,29 @@ export function Highlights() {
   return (
     <section
       aria-label="Professional Highlights"
-      className="border-y border-[var(--border)] bg-[var(--bg-secondary)]/55"
+      className="border-y border-[var(--border)] bg-[var(--bg-secondary)]/50"
     >
-      <div className="portfolio-container py-10 sm:py-12">
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-6 sm:gap-8">
-          {highlights.map((stat) => (
-            <div key={stat.id} className="flex flex-col">
-              <p className="font-heading text-2xl sm:text-3xl font-bold tracking-tight text-[var(--text-primary)]">
-                <AnimatedValue stat={stat} />
-              </p>
-              <p className="mt-1 text-xs font-semibold text-[var(--text-primary)]/90">
-                {stat.label}
-              </p>
-              <p className="mt-0.5 text-[11px] leading-snug text-[var(--text-muted)]">
-                {stat.detail}
-              </p>
+      <div className="portfolio-container">
+        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y sm:divide-y-0 lg:divide-x divide-[var(--border)]">
+          {highlights.map((stat, idx) => (
+            <div
+              key={stat.id}
+              className="py-7 sm:py-8 px-4 first:pl-0 last:pr-0 flex flex-col justify-between"
+            >
+              <span className="font-mono text-[10px] tracking-[0.14em] text-[var(--text-muted)] mb-2">
+                {String(idx + 1).padStart(2, "0")}
+              </span>
+              <div>
+                <p className="font-heading text-2xl sm:text-[2rem] leading-none font-bold tracking-tight text-[var(--text-primary)]">
+                  <AnimatedValue stat={stat} />
+                </p>
+                <p className="mt-2 text-xs font-semibold text-[var(--text-primary)]">
+                  {stat.label}
+                </p>
+                <p className="mt-1 text-[11px] leading-snug text-[var(--text-muted)]">
+                  {stat.detail}
+                </p>
+              </div>
             </div>
           ))}
         </div>

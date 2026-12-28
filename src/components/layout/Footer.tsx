@@ -12,7 +12,7 @@ export function Footer() {
     <footer className="border-t border-[var(--border)] bg-[var(--bg-secondary)]/60">
       <div className="portfolio-container py-10 flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
         <div className="flex items-center gap-3">
-          <span className="flex h-9 w-9 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--card)] font-heading text-xs font-bold text-[var(--text-primary)]">
+          <span className="flex h-9 w-9 items-center justify-center rounded-full bg-[var(--text-primary)] font-heading text-xs font-bold text-[var(--bg)]">
             {profile.initials}
           </span>
           <div>

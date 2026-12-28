@@ -81,9 +81,9 @@ export function Navbar() {
       <header className="sticky top-0 z-40 w-full px-3 pt-3 sm:px-5">
         <div
           className={cn(
-            "relative mx-auto flex h-14 max-w-[1240px] items-center justify-between rounded-2xl border px-3 sm:px-4 transition-all duration-200 backdrop-blur-md",
+            "relative mx-auto flex h-14 max-w-[1240px] items-center justify-between rounded-full border px-3 sm:px-4 transition-all duration-200 backdrop-blur-xl",
             scrolled
-              ? "border-[var(--border-strong)] bg-[var(--nav-bg)] shadow-lg shadow-black/5 dark:shadow-black/30"
+              ? "border-[var(--border-strong)] bg-[var(--nav-bg)] shadow-lg shadow-black/5 dark:shadow-black/50"
               : "border-[var(--border)] bg-[var(--nav-bg)]"
           )}
         >
@@ -91,19 +91,19 @@ export function Navbar() {
           <motion.div
             style={{ scaleX, transformOrigin: "0% 50%" }}
             aria-hidden="true"
-            className="pointer-events-none absolute right-3 bottom-0 left-3 h-[1.5px] rounded-full bg-gradient-to-r from-[var(--accent-primary)] to-[var(--accent-secondary)] opacity-80"
+            className="pointer-events-none absolute right-6 bottom-0 left-6 h-[1.5px] rounded-full bg-[var(--accent-primary)] opacity-85"
           />
 
           {/* Left: CT monogram + Charan.dev */}
           <Link
             to={isHome ? "/#home" : "/"}
-            className="group flex items-center gap-2.5 rounded-lg py-1 pr-2 focus-visible:outline-none"
+            className="group flex items-center gap-2.5 rounded-full py-1 pr-2 focus-visible:outline-none"
             aria-label={`${profile.displayName} home`}
           >
-            <span className="relative flex h-8 w-8 items-center justify-center rounded-lg border border-[var(--border-strong)] bg-[var(--card)] font-heading text-xs font-bold tracking-tight text-[var(--text-primary)] group-hover:border-[var(--accent-primary)] transition-colors">
+            <span className="relative flex h-8 w-8 items-center justify-center rounded-full bg-[var(--text-primary)] font-heading text-xs font-bold tracking-tight text-[var(--bg)] group-hover:opacity-90 transition-opacity">
               {profile.initials}
               <span
-                className="absolute -top-0.5 -right-0.5 h-2 w-2 rounded-full bg-[var(--accent-success)] ring-2 ring-[var(--bg)]"
+                className="absolute -bottom-0.5 -right-0.5 h-2.5 w-2.5 rounded-full bg-[var(--accent-success)] ring-2 ring-[var(--bg)]"
                 aria-hidden="true"
               />
             </span>

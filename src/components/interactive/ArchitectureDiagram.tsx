@@ -252,7 +252,7 @@ export function ArchitectureDiagram() {
             type="button"
             onClick={startSimulation}
             disabled={running}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3 py-1.5 text-[11px] font-semibold text-white dark:text-[#080B12] hover:brightness-110 disabled:opacity-60 transition-all cursor-pointer"
+            className="btn-swiss-primary inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-[11px] font-semibold disabled:opacity-60 cursor-pointer"
           >
             <Play className="h-3 w-3 fill-current" aria-hidden="true" />
             {running ? "Simulating..." : "Simulate Request"}

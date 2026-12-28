@@ -101,10 +101,15 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
   return (
     <article
       className={cn(
-        "group surface-card surface-card-hover rounded-2xl p-6 sm:p-7 flex flex-col h-full hover:-translate-y-0.5 transition-all duration-200",
+        "group relative surface-card surface-card-hover rounded-2xl p-6 sm:p-7 flex flex-col h-full hover:-translate-y-0.5 transition-all duration-200 overflow-hidden",
         className
       )}
     >
+      {/* Precision top hairline accent on hover */}
+      <span
+        aria-hidden="true"
+        className="absolute inset-x-0 top-0 h-[2px] bg-[var(--accent-primary)] opacity-0 group-hover:opacity-100 transition-opacity duration-200"
+      />
       {/* Top badges */}
       <div className="flex flex-wrap items-center justify-between gap-2 mb-4">
         <div className="flex flex-wrap items-center gap-2">
@@ -167,7 +172,7 @@ export function ProjectCard({ project, className }: ProjectCardProps) {
       <div className="mt-6 pt-5 border-t border-[var(--border)] flex flex-wrap items-center gap-3 mt-auto">
         <Link
           to={`/projects/${project.slug}`}
-          className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-4 py-2 text-xs font-semibold text-white dark:text-[#080B12] hover:brightness-110 transition-all"
+          className="btn-swiss-primary inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-xs font-semibold"
         >
           <span>View Case Study</span>
           <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />

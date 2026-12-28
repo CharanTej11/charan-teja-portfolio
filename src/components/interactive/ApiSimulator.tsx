@@ -74,7 +74,7 @@ export function ApiSimulator() {
             type="button"
             onClick={sendRequest}
             disabled={running}
-            className="inline-flex items-center gap-1.5 rounded-lg bg-[var(--accent-primary)] px-3.5 py-2 text-xs font-semibold text-white dark:text-[#080B12] hover:brightness-110 disabled:opacity-60 cursor-pointer"
+            className="btn-swiss-primary inline-flex items-center gap-1.5 rounded-lg px-3.5 py-2 text-xs font-semibold disabled:opacity-60 cursor-pointer"
           >
             <Play className="h-3.5 w-3.5 fill-current" aria-hidden="true" />
             {running ? "Sending..." : "Send Request"}

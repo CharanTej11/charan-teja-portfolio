@@ -42,7 +42,7 @@ export function Playground() {
       <div className="portfolio-container">
         <Reveal>
           <SectionHeading
-            eyebrow="05 · Engineering Playground"
+            eyebrow="05 / Engineering Playground"
             title="Explore the concepts behind my projects."
             description="Optional local simulations illustrating REST request layers, asynchronous retry queues, and Retrieval-Augmented Generation. No backend credentials required."
           />

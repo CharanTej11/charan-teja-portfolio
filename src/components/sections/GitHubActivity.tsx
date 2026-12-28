@@ -54,7 +54,7 @@ export function GitHubActivity() {
         <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-10">
           <Reveal>
             <SectionHeading
-              eyebrow="06 · Open Source & GitHub"
+              eyebrow="06 / Open Source & GitHub"
               title="Public GitHub Activity"
               description={`Live snapshot from github.com/${profile.githubUsername}, cached in session storage with automatic fallback.`}
               className="mb-0"

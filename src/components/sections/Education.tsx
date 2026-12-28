@@ -11,7 +11,7 @@ export function Education() {
     >
       <div className="portfolio-container">
         <Reveal>
-          <SectionHeading eyebrow="07 · Education" title="Academic Background" />
+          <SectionHeading eyebrow="07 / Education" title="Academic Background" />
         </Reveal>
 
         <div className="space-y-4">
